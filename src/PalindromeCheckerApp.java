@@ -1,5 +1,4 @@
-import java.util.Scanner;
-import java.util.Stack;
+import java.util.*;
 
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
@@ -7,17 +6,23 @@ public class PalindromeCheckerApp {
         System.out.print("Enter string: ");
         String input = scanner.nextLine();
 
+        Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
+
         for (char c : input.toCharArray()) {
+            queue.add(c);
             stack.push(c);
         }
 
-        StringBuilder reversed = new StringBuilder();
-        while (!stack.isEmpty()) {
-            reversed.append(stack.pop());
+        boolean isPalindrome = true;
+        while (!queue.isEmpty()) {
+            if (!queue.remove().equals(stack.pop())) {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        System.out.println(input + (input.equalsIgnoreCase(reversed.toString()) ? " is a palindrome." : " is NOT a palindrome."));
+        System.out.println(input + (isPalindrome ? " is a palindrome." : " is NOT a palindrome."));
         scanner.close();
     }
 }

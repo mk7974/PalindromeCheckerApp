@@ -1,30 +1,22 @@
-public class PalindromeCheckerApp
-{
-    static void main() {
-        System.out.println("Welcome to the Palindrome Checker Management System");
-        System.out.println("Version 1.0");
-        System.out.println("System initated successfully");
+import java.util.Scanner;
 
-        String text = "madam";
+public class PalindromeCheckerApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter string to reverse: ");
+        String input = scanner.nextLine();
 
-        boolean isPalindrome = true;
-        int left = 0;
-        int right = text.length()-1;
-
-        while(left<right)
-        {
-            if(text.charAt(left) != text.charAt(right)) {
-                isPalindrome = false;
-                break;
-            }
-                left++;
-                right--;
+        String reversed = "";
+        String reversed = "";
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed += input.charAt(i);
         }
-        if(isPalindrome)
-            System.out.println("\"" + text + "\" is a palindrome.");
-        else
-            System.out.println("\"" + text + "\" is not a palindrome.");
+
+        if (input.equalsIgnoreCase(reversed)) {
+            System.out.println(input + " is a palindrome.");
+        } else {
+            System.out.println(input + " is NOT a palindrome.");
         }
+        scanner.close();
     }
-
-
+}

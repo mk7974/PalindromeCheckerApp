@@ -1,51 +1,20 @@
 import java.util.Scanner;
 
-class Node {
-    char data;
-    Node next;
-    Node(char data) { this.data = data; }
-}
-public class PallindromeCheckerApp {
+public class PalindromeCheckerApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter string: ");
         String input = scanner.nextLine();
 
-        if (input.isEmpty()) return;
+        // Normalize string: Remove non-alphanumeric and lowercase [cite: 52, 56]
+        String cleanInput = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
 
-        Node head = new Node(input.charAt(0));
-        Node temp = head;
-        for (int i = 1; i < input.length(); i++) {
-            temp.next = new Node(input.charAt(i));
-            temp = temp.next;
-        }
+        String reversed = new StringBuilder(cleanInput).reverse().toString();
+        boolean isPalindrome = cleanInput.equals(reversed);
 
-        Node slow = head, fast = head;
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        Node prev = null;
-        while (slow != null) {
-            Node nextNode = slow.next;
-            slow.next = prev;
-            prev = slow;
-            slow = nextNode;
-        }
-
-        Node left = head, right = prev;
-        boolean isPalindrome = true;
-        while (right != null) {
-            if (left.data != right.data) {
-                isPalindrome = false;
-                break;
-            }
-            left = left.next;
-            right = right.next;
-        }
-
-        System.out.println(input + (isPalindrome ? " is a palindrome." : " is not a palindrome."));
+        System.out.println("Original: " + input);
+        System.out.println("Normalized: " + cleanInput);
+        System.out.println("Result: " + (isPalindrome ? "Palindrome" : "Not Palindrome"));
         scanner.close();
     }
 }
